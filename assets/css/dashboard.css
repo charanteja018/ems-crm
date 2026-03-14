@@ -1,0 +1,46 @@
+body{
+background:#f4f6f9;
+font-family:Arial;
+}
+
+.sidebar{
+width:230px;
+height:100vh;
+background:#1f2937;
+position:fixed;
+color:white;
+}
+
+.sidebar ul{
+list-style:none;
+padding:0;
+}
+
+.sidebar ul li{
+padding:14px;
+}
+
+.sidebar ul li a{
+color:white;
+text-decoration:none;
+}
+
+.logo{
+text-align:center;
+padding:20px;
+}
+
+.main{
+margin-left:240px;
+padding:20px;
+}
+
+.stat-card{
+padding:20px;
+border-radius:10px;
+color:white;
+}
+
+.blue{background:#2563eb;}
+.green{background:#16a34a;}
+.orange{background:#ea580c;}
