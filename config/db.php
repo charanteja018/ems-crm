@@ -1,9 +1,13 @@
 <?php
+$conn = new mysqli(
+    "mysql.railway.internal",
+    "root",
+    "RwLhLZjOrumxbUrAkCFmWqXNqYvvAGsN",
+    "railway",
+    "3306"
+);
 
-$conn = mysqli_connect("localhost","root","9618728425","ems_crm");
-
-if(!$conn){
-die("Database Connection Failed");
+if ($conn->connect_error) {
+    die("Connection failed: " . $conn->connect_error);
 }
-
 ?>
