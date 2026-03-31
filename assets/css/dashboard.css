@@ -1,46 +1,80 @@
-body{
-background:#f4f6f9;
-font-family:Arial;
+body {
+    background: #f4f6f9;
+    font-family: Arial, sans-serif;
+    padding-top: 60px; /* space for fixed navbar */
+    margin: 0;
 }
 
-.sidebar{
-width:230px;
-height:100vh;
-background:#1f2937;
-position:fixed;
-color:white;
+/* ─── Sidebar ─── */
+.sidebar {
+    position: fixed;
+    top: 56px; /* exact Bootstrap navbar height */
+    left: 0;
+    width: 220px;
+    height: calc(100vh - 56px);
+    overflow-y: auto;
+    background: #198754;
+    z-index: 100;
 }
 
-.sidebar ul{
-list-style:none;
-padding:0;
+.sidebar::-webkit-scrollbar { width: 5px; }
+.sidebar::-webkit-scrollbar-thumb { background: #aaa; border-radius: 4px; }
+
+.sidebar .logo {
+    text-align: center;
+    padding: 18px 10px;
+    font-size: 1.1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    margin: 0;
 }
 
-.sidebar ul li{
-padding:14px;
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
 }
 
-.sidebar ul li a{
-color:white;
-text-decoration:none;
+.sidebar ul li a {
+    display: block;
+    padding: 13px 18px;
+    color: rgba(255,255,255,0.9);
+    text-decoration: none;
+    transition: background 0.2s;
 }
 
-.logo{
-text-align:center;
-padding:20px;
+.sidebar ul li a:hover {
+    background: rgba(0,0,0,0.15);
+    color: #fff;
 }
 
-.main{
-margin-left:240px;
-padding:20px;
+/* ─── Main Content ─── */
+.main {
+    margin-left: 220px;
+    padding: 24px;
+    min-height: calc(100vh - 56px);
 }
 
-.stat-card{
-padding:20px;
-border-radius:10px;
-color:white;
+/* ─── Stat Cards ─── */
+.stat-card {
+    padding: 20px;
+    border-radius: 10px;
+    color: white;
+    margin-bottom: 16px;
 }
 
-.blue{background:#2563eb;}
-.green{background:#16a34a;}
-.orange{background:#ea580c;}
+.blue   { background: #2563eb; }
+.green  { background: #16a34a; }
+.orange { background: #ea580c; }
+
+/* ─── Responsive ─── */
+@media (max-width: 768px) {
+    .sidebar {
+        position: relative;
+        top: 0;
+        width: 100%;
+        height: auto;
+    }
+    .main {
+        margin-left: 0;
+    }
+}

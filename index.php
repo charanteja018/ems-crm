@@ -1,17 +1,17 @@
 <?php
 session_start();
 
-/* If admin already logged in → go dashboard */
+$base = rtrim(dirname($_SERVER['PHP_SELF']), '/\\');
 
-if(isset($_SESSION['admin']))
-{
-header("Location: dashboard.php");
-exit;
+if (isset($_SESSION['user_id'])) {
+    if ($_SESSION['role'] == 'admin') {
+        header("Location: {$base}/dashboard.php");
+    } else {
+        header("Location: {$base}/modules/attendence/index.php");
+    }
+    exit();
 }
 
-/* Otherwise go to login */
-
-header("Location: login.php");
-exit;
-
-?>
+// Not logged in
+header("Location: {$base}/login.php");
+exit();

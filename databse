@@ -1,0 +1,350 @@
+-- phpMyAdmin SQL Dump
+-- version 5.2.1
+-- https://www.phpmyadmin.net/
+--
+-- Host: 127.0.0.1
+-- Generation Time: Mar 31, 2026 at 07:47 AM
+-- Server version: 9.6.0
+-- PHP Version: 8.0.30
+
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
+
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+
+--
+-- Database: `ems_crm`
+--
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `admins`
+--
+
+CREATE TABLE `admins` (
+  `id` int NOT NULL,
+  `username` varchar(100) DEFAULT NULL,
+  `password` varchar(255) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Dumping data for table `admins`
+--
+
+INSERT INTO `admins` (`id`, `username`, `password`) VALUES
+(1, 'admin', '$2y$10$uus/KWKG3o8TYj9RlUYPzOqmgAcazUE26CLFE6M9p7Vuv/7xVyErm');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `attendance`
+--
+
+CREATE TABLE `attendance` (
+  `id` int NOT NULL,
+  `employee_id` int DEFAULT NULL,
+  `date` date DEFAULT NULL,
+  `check_in` time DEFAULT NULL,
+  `check_out` time DEFAULT NULL,
+  `status` varchar(20) DEFAULT NULL,
+  `working_hours` float DEFAULT NULL,
+  `remarks` text
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Dumping data for table `attendance`
+--
+
+INSERT INTO `attendance` (`id`, `employee_id`, `date`, `check_in`, `check_out`, `status`, `working_hours`, `remarks`) VALUES
+(28, 10, '2024-01-10', '09:00:00', '17:30:00', 'Present', 8.5, NULL),
+(29, 10, '2024-01-11', '09:30:00', '13:30:00', 'Half Day', 4, NULL),
+(30, 11, '2024-01-10', '09:00:00', '18:00:00', 'Present', 9, NULL),
+(31, 11, '2024-02-05', '09:15:00', '17:00:00', 'Present', 7.75, NULL),
+(32, 12, '2024-03-01', '10:00:00', '14:00:00', 'Half Day', 4, NULL),
+(33, 10, '2025-01-02', '09:00:00', '17:30:00', 'Present', 8.5, NULL),
+(34, 10, '2025-02-10', '09:00:00', '12:00:00', 'Half Day', 3, NULL),
+(35, 11, '2025-03-15', '09:00:00', '18:00:00', 'Present', 9, NULL),
+(36, 12, '2025-04-20', '10:00:00', '17:00:00', 'Present', 7, NULL),
+(37, 12, '2025-05-01', '09:30:00', '13:30:00', 'Half Day', 4, NULL),
+(38, 10, '2026-01-01', '09:00:00', '18:00:00', 'Present', 9, NULL),
+(39, 11, '2026-01-02', '09:15:00', '17:30:00', 'Present', 8.25, NULL),
+(40, 11, '2026-02-10', '09:00:00', '13:00:00', 'Half Day', 4, NULL),
+(41, 12, '2026-03-12', '10:00:00', '17:00:00', 'Present', 7, NULL),
+(42, 10, '2026-04-05', '09:30:00', '14:00:00', 'Half Day', 4.5, NULL),
+(43, 10, '2026-03-31', '02:08:00', '11:08:00', 'Present', 9, NULL);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `clients`
+--
+
+CREATE TABLE `clients` (
+  `id` int NOT NULL,
+  `client_name` varchar(100) DEFAULT NULL,
+  `company` varchar(100) DEFAULT NULL,
+  `email` varchar(100) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Dumping data for table `clients`
+--
+
+INSERT INTO `clients` (`id`, `client_name`, `company`, `email`) VALUES
+(1, 'John Smith', 'Amazon', 'john@amazon.com'),
+(2, 'Sarah Lee', 'Google', 'sarah@google.com'),
+(6, 'CHRAAN BATCHU', 'Hello', 'batchuchraan@gmail.com'),
+(7, 'ABC Company', NULL, NULL);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `departments`
+--
+
+CREATE TABLE `departments` (
+  `id` int NOT NULL,
+  `department_name` varchar(100) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Dumping data for table `departments`
+--
+
+INSERT INTO `departments` (`id`, `department_name`) VALUES
+(1, 'Web Development'),
+(2, 'SEO'),
+(3, 'Video Editing'),
+(4, 'Marketing');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `employees`
+--
+
+CREATE TABLE `employees` (
+  `id` int NOT NULL,
+  `emp_id` varchar(50) DEFAULT NULL,
+  `name` varchar(100) DEFAULT NULL,
+  `email` varchar(100) DEFAULT NULL,
+  `salary` int DEFAULT NULL,
+  `department_id` int DEFAULT NULL,
+  `username` varchar(50) DEFAULT NULL,
+  `password` varchar(255) DEFAULT NULL,
+  `role` varchar(20) DEFAULT 'employee'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Dumping data for table `employees`
+--
+
+INSERT INTO `employees` (`id`, `emp_id`, `name`, `email`, `salary`, `department_id`, `username`, `password`, `role`) VALUES
+(10, NULL, 'ravi', 'sai1@gmail.com', 52000, NULL, 'ravi', '$2y$10$TAu94X.rpKctr4lnNGyuluhivJ6HiguvZv06s6JEcnk3LT61C8qxO', 'employee'),
+(11, NULL, 'kumar', 'batchucharanteja@gmail.com', 52000, NULL, 'kumar', '$2y$10$pvmv8BZV.9GAacOwCR2sJ.Lhz8Ov1DK8o907Wq0N0EqyZyadsI8em', 'employee'),
+(12, NULL, 'ajay', 'batchucharaan@gmail.com', 52000, NULL, 'ajay', '$2y$10$D3q5ZL9SoXS/glHyuKPsN.OUlb7naZkfh4GcLGrXQa5JknIcn4fhq', 'employee');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `leaves`
+--
+
+CREATE TABLE `leaves` (
+  `id` int NOT NULL,
+  `employee_id` int DEFAULT NULL,
+  `from_date` date DEFAULT NULL,
+  `to_date` date DEFAULT NULL,
+  `reason` text,
+  `status` varchar(20) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `projects`
+--
+
+CREATE TABLE `projects` (
+  `id` int NOT NULL,
+  `project_name` varchar(100) DEFAULT NULL,
+  `client_id` int DEFAULT NULL,
+  `status` varchar(50) DEFAULT NULL,
+  `progress` int DEFAULT '0',
+  `start_date` date DEFAULT NULL,
+  `end_date` date DEFAULT NULL,
+  `employee_id` int DEFAULT NULL,
+  `flyers_per_day` int DEFAULT NULL,
+  `work_type` varchar(20) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Dumping data for table `projects`
+--
+
+INSERT INTO `projects` (`id`, `project_name`, `client_id`, `status`, `progress`, `start_date`, `end_date`, `employee_id`, `flyers_per_day`, `work_type`) VALUES
+(2, 'dacksha', 2, 'jnl', 0, '2026-03-13', '2026-03-07', 1, 1, 'daily'),
+(3, 'dacksha', NULL, 'running', 0, '2026-03-25', '2026-03-25', 4, 1, 'monthly'),
+(4, 'sri', NULL, '', 0, '2007-02-01', '2008-02-02', 11, 1, 'monthly');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `project_employees`
+--
+
+CREATE TABLE `project_employees` (
+  `id` int NOT NULL,
+  `project_id` int DEFAULT NULL,
+  `employee_id` int DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Dumping data for table `project_employees`
+--
+
+INSERT INTO `project_employees` (`id`, `project_id`, `employee_id`) VALUES
+(1, 1, 1),
+(2, 1, 3);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tasks`
+--
+
+CREATE TABLE `tasks` (
+  `id` int NOT NULL,
+  `project_id` int DEFAULT NULL,
+  `title` varchar(255) DEFAULT NULL,
+  `assigned_to` int DEFAULT NULL,
+  `status` varchar(50) DEFAULT NULL,
+  `deadline` date DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Indexes for dumped tables
+--
+
+--
+-- Indexes for table `admins`
+--
+ALTER TABLE `admins`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `attendance`
+--
+ALTER TABLE `attendance`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `clients`
+--
+ALTER TABLE `clients`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `departments`
+--
+ALTER TABLE `departments`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `employees`
+--
+ALTER TABLE `employees`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `leaves`
+--
+ALTER TABLE `leaves`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `projects`
+--
+ALTER TABLE `projects`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `project_employees`
+--
+ALTER TABLE `project_employees`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tasks`
+--
+ALTER TABLE `tasks`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- AUTO_INCREMENT for dumped tables
+--
+
+--
+-- AUTO_INCREMENT for table `admins`
+--
+ALTER TABLE `admins`
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT for table `attendance`
+--
+ALTER TABLE `attendance`
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=44;
+
+--
+-- AUTO_INCREMENT for table `clients`
+--
+ALTER TABLE `clients`
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+
+--
+-- AUTO_INCREMENT for table `departments`
+--
+ALTER TABLE `departments`
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+
+--
+-- AUTO_INCREMENT for table `employees`
+--
+ALTER TABLE `employees`
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
+
+--
+-- AUTO_INCREMENT for table `leaves`
+--
+ALTER TABLE `leaves`
+  MODIFY `id` int NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `projects`
+--
+ALTER TABLE `projects`
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+
+--
+-- AUTO_INCREMENT for table `project_employees`
+--
+ALTER TABLE `project_employees`
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+--
+-- AUTO_INCREMENT for table `tasks`
+--
+ALTER TABLE `tasks`
+  MODIFY `id` int NOT NULL AUTO_INCREMENT;
+COMMIT;
+
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
